@@ -85,3 +85,35 @@ export function getMyEnrollments(req, res) {
     return res.status(500).json({ error: 'Failed to fetch enrollments.' });
   }
 }
+
+export function unenrollFromCourse(req, res) {
+  try {
+    const { courseId } = req.params;
+    const course = db
+      .prepare('SELECT id, start_date AS startDate FROM courses WHERE id = ?')
+      .get(courseId);
+
+    if (!course) {
+      return res.status(404).json({ error: 'Course not found.' });
+    }
+
+    if (new Date() > new Date(course.startDate)) {
+      return res.status(400).json({
+        error: 'Cannot unenroll after the course start date has passed.',
+      });
+    }
+
+    const result = db
+      .prepare('DELETE FROM enrollments WHERE student_id = ? AND course_id = ?')
+      .run(req.user.userId, courseId);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ error: 'Enrollment not found.' });
+    }
+
+    return res.status(200).json({ message: 'Unenrolled successfully.' });
+  } catch (err) {
+    console.error('unenrollFromCourse error:', err);
+    return res.status(500).json({ error: 'Failed to unenroll from course.' });
+  }
+}

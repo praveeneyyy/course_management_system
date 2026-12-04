@@ -136,3 +136,25 @@ export function getCourseEnrollments(req, res) {
     return res.status(500).json({ error: 'Failed to fetch course enrollments.' });
   }
 }
+
+export function deleteCourse(req, res) {
+  try {
+    const { id } = req.params;
+    const course = db
+      .prepare('SELECT id, instructor_id AS instructorId FROM courses WHERE id = ?')
+      .get(id);
+
+    if (!course) {
+      return res.status(404).json({ error: 'Course not found.' });
+    }
+    if (course.instructorId !== req.user.userId) {
+      return res.status(403).json({ error: 'Access denied. You can only delete your own courses.' });
+    }
+
+    db.prepare('DELETE FROM courses WHERE id = ?').run(id);
+    return res.status(200).json({ message: 'Course deleted successfully.' });
+  } catch (err) {
+    console.error('deleteCourse error:', err);
+    return res.status(500).json({ error: 'Failed to delete course.' });
+  }
+}
