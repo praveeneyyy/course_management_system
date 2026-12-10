@@ -31,43 +31,19 @@ export default function RegisterPage() {
       <div className="card auth-card">
         <h1>Create account</h1>
         <p className="subtitle">Register as a Student or Instructor</p>
-
         {error && <div className="alert alert-error">{error}</div>}
-
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="name">Full name</label>
-            <input
-              id="name"
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Jane Doe"
-            />
+            <input id="name" type="text" required value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="form-group">
             <label htmlFor="email">Email address</label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@example.com"
-            />
+            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="form-group">
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
-            />
+            <input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           <div className="form-group">
             <label htmlFor="role">Role</label>
@@ -80,7 +56,6 @@ export default function RegisterPage() {
             {loading ? 'Creating account...' : 'Create account'}
           </button>
         </form>
-
         <p style={{ marginTop: 16, textAlign: 'center', color: 'var(--text-secondary)' }}>
           Already have an account? <Link to="/login">Sign in</Link>
         </p>
