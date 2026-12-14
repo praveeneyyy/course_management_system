@@ -38,6 +38,8 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.GET, "/", "/api", "/api/").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/", "/api", "/api/").permitAll()
                 .requestMatchers("/api/health", "/api/auth/register", "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/courses").hasRole("INSTRUCTOR")
                 .requestMatchers(HttpMethod.GET, "/api/courses/instructor", "/api/courses/*/enrollments").hasRole("INSTRUCTOR")
