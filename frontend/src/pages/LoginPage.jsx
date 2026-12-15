@@ -1,52 +1,57 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, Navigate } from 'react-router-dom';
+import { ArrowRight, Eye, EyeOff, Mail, LockKeyhole, UserRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import Brand from '../components/Brand';
 
-export default function LoginPage() {
-  const { login } = useAuth();
-  const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+export default function LoginPage({ signup = false }) {
+  const { user, login, register } = useAuth();
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [error, setError] = useState(location.search.includes('expired=1') ? 'Your session ended. Sign in again.' : '');
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(() => setSlow(true), 4500);
+    return () => clearTimeout(timer);
+  }, [busy]);
+  if (user) return <Navigate to="/" replace />;
+  async function submit(event) {
+    event.preventDefault();
+    const { name, email, password, role } = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true); setError(''); setSlow(false);
     try {
-      const user = await login(email, password);
-      navigate(user.role === 'INSTRUCTOR' ? '/instructor/dashboard' : '/student/dashboard');
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="auth-wrapper">
-      <div className="card auth-card">
-        <h1>Sign in</h1>
-        <p className="subtitle">Access your course enrollment dashboard</p>
-        {error && <div className="alert alert-error">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="email">Email address</label>
-            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-          </div>
-          <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign in'}
-          </button>
-        </form>
-        <p style={{ marginTop: 16, textAlign: 'center', color: 'var(--text-secondary)' }}>
-          Don&apos;t have an account? <Link to="/register">Register</Link>
-        </p>
-      </div>
-    </div>
-  );
+      if (signup) await register(name.trim(), email.trim(), password, role);
+      else await login(email.trim(), password);
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+  return <main className="entry">
+    <aside className="poster">
+      <Brand/>
+      <div><div className="eyebrow">Academic portal</div>
+      <h1>Course enrollment,<br/><em>in one place.</em></h1></div>
+      <img src="/campus.svg" alt=""/>
+    </aside>
+    <section className="entry-body">
+      <form className="access" onSubmit={submit}>
+        <Brand/>
+        <h2>{signup ? 'Create account' : 'Welcome back'}</h2>
+        <p>{signup ? 'Choose how you’ll use Coursework.' : 'Sign in to your academic workspace.'}</p>
+        {signup && <><fieldset><legend>Account type</legend>
+          {['Student','Instructor'].map((role,i)=><label key={role}><input type="radio" name="role" value={role.toUpperCase()} defaultChecked={!i}/>{role}</label>)}
+        </fieldset>
+        <label>Full name<span className="field"><UserRound/><input name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*" placeholder="Your full name"/></span></label></>}
+        <label>Email address<span className="field"><Mail/><input name="email" type="email" autoComplete="email" placeholder="you@university.edu" required maxLength={254}/></span></label>
+        <div><label htmlFor="pass">Password</label><div className="field"><LockKeyhole/>
+          <input id="pass" type={show?'text':'password'} name="password" autoComplete={signup?'new-password':'current-password'} minLength={signup?6:1} placeholder={signup?'At least 6 characters':'Enter your password'} required/>
+          <button type="button" className="icon" aria-label={show?'Hide password':'Show password'} onClick={()=>setShow(!show)}>{show?<EyeOff/>:<Eye/>}</button>
+        </div></div>
+        {error && <div className="error" role="alert">{error}</div>}
+        <button className="primary wide" disabled={busy}>{busy ? 'Connecting…' : signup ? 'Create account' : 'Sign in'}<ArrowRight/></button>
+        {busy && slow && <small role="status">The server is waking up. This can take up to two minutes.</small>}
+        <div className="alternate">{signup?'Already registered?':'New to Coursework?'} <Link to={signup?'/login':'/register'}>{signup?'Sign in':'Create account'}</Link></div>
+      </form>
+    </section>
+  </main>;
 }

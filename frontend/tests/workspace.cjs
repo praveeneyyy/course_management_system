@@ -1,0 +1,53 @@
+// Browser checks use synthetic network responses. The API repo tests real MongoDB.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROME_BIN});
+  try {
+    for (const role of ['STUDENT','INSTRUCTOR']) {
+      const page=await browser.newPage({viewport:{width:390,height:844}});
+      page.setDefaultTimeout(8000);
+      const errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      const course={id:'unit',title:'Algorithms',description:'Trees',startDate:'2099-01-01T00:00:00Z',enrolledCount:0};
+      await page.route('**/api/**',route=>{
+        const path=new URL(route.request().url()).pathname;
+        const json=path.endsWith('/login')?{user:{role,name:'Test'},token:'fixture'}:
+          path.endsWith('/my')?{enrollments:[]}:
+          path.endsWith('/enrollments')?{students:[{enrollmentId:'1',name:'Learner',email:'user@example.org',enrolledAt:'2026-01-01T00:00:00Z'}]}:{courses:[course]};
+        return route.fulfill({json});
+      });
+      await page.goto('http://127.0.0.1:4173');
+      const click=name=>page.getByRole('button',{name,exact:true}).click();
+      const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.getByLabel('Email address').fill('test@example.org');
+      await page.locator('#pass').fill('test-only');
+      await fits();
+      await click('Sign in');
+      await page.getByText('Algorithms',{exact:true}).waitFor();
+      await fits();
+      await page.getByRole('searchbox').fill('missing');
+      await click('Clear filters');
+      if(role==='STUDENT'){
+        await click('Enroll');
+        await page.getByRole('dialog').getByRole('button',{name:'Enroll'}).click();
+        await page.getByRole('status').waitFor();
+      } else {
+        await click('View roster');
+        await page.getByText('Learner').waitFor();
+        await fits();
+        await click('Close');
+        await click('Create course');
+        await page.getByLabel('Title').waitFor();
+        await click('Close');
+      }
+      await page.setViewportSize({width:1440,height:900});
+      await fits();
+      await click('Sign out');
+      await page.getByLabel('Email address').waitFor();
+      assert.deepEqual(errors,[]);
+      await page.close();
+      console.log(role,'passed');
+    }
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e); process.exitCode=1;});
