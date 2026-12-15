@@ -2,9 +2,9 @@
 
 [**Open the Vercel app**](https://coursemanagementsystem-opal.vercel.app) · [**Render API**](https://course-management-system-gils.onrender.com) · [Health](https://course-management-system-gils.onrender.com/api/health)
 
-[Live application](https://coursemanagementsystem-opal.vercel.app) · [Spring Boot backend and API documentation](https://github.com/praveeneyyy/course_management_backend)
+[Spring Boot backend and API documentation](https://github.com/praveeneyyy/course_management_backend)
 
-The React 19 and Vite application supports student enrollment and instructor course management. The backend repository contains the database diagram, API tests and Render build files.
+The React 19 and Vite application supports student enrollment and instructor course management. Public signup is student-only; instructor provisioning is an admin operation in the backend. The backend repository contains the database diagram, API tests and Render build files.
 
 ## Local development
 
@@ -25,6 +25,8 @@ Vercel builds the `frontend` directory with `npm run build` and serves `dist`. T
 The qa directory contains historical project reports.
 
 ## Roles and permissions
+
+Instructor accounts are created by an authenticated administrator, not through public signup.
 | Capability | `STUDENT` | `INSTRUCTOR` |
 | :--- | :---: | :---: |
 | Public signup | ✅ | ❌ |
