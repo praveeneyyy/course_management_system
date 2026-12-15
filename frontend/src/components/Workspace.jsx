@@ -201,7 +201,7 @@ export default function Workspace({ instructor=false }) {
       })}</section>}
     {!loading&&!error&&pages>1&&<nav className="pager" aria-label="Catalog pages">
       <button aria-label="Previous page" disabled={current===1} onClick={()=>changePage(current-1)}><ChevronLeft/></button>
-      {Array.from({length:pages},(_,i)=>i+1).filter(n=>Math.abs(n-current)<3).map(n=>
+      {Array.from({length:pages},(_,i)=>i+1).filter(n=>pages<=5 || Math.abs(n-current)<3).map(n=>
         <button key={n} aria-label={'Page '+n} aria-current={n===current?'page':undefined} onClick={()=>changePage(n)}>{n}</button>)}
       <button aria-label="Next page" disabled={current===pages} onClick={()=>changePage(current+1)}><ChevronRight/></button>
     </nav>}
