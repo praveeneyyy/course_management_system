@@ -50,7 +50,7 @@ header{background:white;border-bottom:1px solid var(--line)}
 .avatar{background:#e6edff;border-radius:50%;font-size:14px;font-weight:700;color:#2347a0;width:39px;height:39px;display:grid;place-items:center}
 .account{font-size:14px;max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .account small{display:block}
-.workspace{padding:48px 0 90px}
+.workspace{padding:36px 0 64px}
 .row{justify-content:space-between;flex-wrap:wrap;gap:16px}
 .workspace h1{margin-bottom:7px}
 .actions{flex-wrap:wrap}
@@ -71,10 +71,10 @@ select{height:44px;font-size:14px}
 .card footer button:first-child{flex:1}
 .tag{background:#e3f7ef;color:#156348;padding:5px 10px;border-radius:30px;font-weight:600;font-size:12px}
 .tag.closed{background:#eff1f6;color:#52607b}
-.tag.enrolled,.tile{background:#e9efff;color:#244ebe}
-.tile{padding:11px;display:grid;place-items:center;border-radius:12px}
-.card:nth-child(3n+2) .tile{background:#f1ebfc;color:#7851af}
-.card:nth-child(3n) .tile{background:#dff4f4;color:#176b73}
+.tag.enrolled{background:#e9efff;color:#244ebe}
+
+
+
 .empty{padding:64px 20px;text-align:center}
 .empty svg{width:36px;height:36px;color:var(--blue);margin-bottom:14px}
 .empty button{margin:20px auto 0}
@@ -97,3 +97,66 @@ textarea{resize:vertical;min-height:110px}
 nav{gap:18px}.row{gap:12px}.card,.roster,dialog{padding:18px}
 }
 @media(max-width:410px){.poster img{width:44%}.brand{font-size:18px}.access fieldset label{padding:9px}.card footer button{font-size:13px}}
+
+/* Course catalog */
+.workspace{--ink:#13274a;--muted:#53647e;color:var(--ink)}
+.workspace h1{font-size:clamp(29px,2.6vw,38px)}
+.workspace>div:first-child p{font-size:14px}
+.workspace nav[aria-label="Course views"]{margin:24px 0 20px;scroll-margin:18px}
+.workspace nav button span{padding:1px 8px;border-radius:6px;background:#e7ecf4;font-size:12px;font-variant-numeric:tabular-nums}
+.workspace nav button[aria-pressed=true] span{background:#dbe7ff}
+.toolbar{gap:12px;margin:0}
+.toolbar .field{height:44px;max-width:none;min-width:220px}
+.toolbar select{border-color:#cfd8e7;padding-inline:12px}
+.results,.discipline,.pager{display:flex;align-items:center}
+.results{justify-content:space-between;min-height:50px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reset{padding:5px 0;min-height:32px;font-size:13px;color:var(--blue);background:none;border:0}
+.reset svg{width:15px}
+.grid{gap:18px}
+.card{border-radius:14px;padding:21px;gap:14px;transition:border-color .18s,box-shadow .18s}
+.card:focus-within,.card:hover{border-color:#a8bee8;box-shadow:0 5px 20px #123b7610}
+.card>.row{gap:6px}
+.discipline{font-size:13px;font-weight:600;gap:9px;color:#3159bf}
+.discipline svg{width:33px;height:33px;padding:7px;background:#edf3ff;border-radius:9px;background:color-mix(in srgb,currentColor 9%,white)}
+.discipline[data-name="Data Science"]{color:#106d67}
+.discipline[data-name="Web Development"]{color:#7650b5}
+.discipline[data-name="Computer Systems"]{color:#864d21}
+.discipline[data-name="AI & ML"]{color:#924674}
+.discipline[data-name="Cloud & DevOps"]{color:#17678e}
+.card .tag{font-weight:600;padding:4px 9px;gap:6px}
+.tag::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.summary h2{font-size:20px;line-height:1.3;letter-spacing:-.45px;min-height:2.6em}
+.title-link,.summary p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.title-link{font:inherit;letter-spacing:inherit;white-space:normal;color:inherit;border:0;background:none;padding:0;min-height:0;text-align:left;border-radius:3px;-webkit-line-clamp:2}
+.title-link:hover{background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.card .summary p{-webkit-line-clamp:3;min-height:4.5em;line-height:1.5;overflow:hidden}
+.details svg{width:16px;height:16px;color:#667b9d}
+.details{font-size:13px;gap:7px;font-variant-numeric:tabular-nums}
+.card footer{margin-top:2px;padding-top:14px}
+.card footer button{min-height:40px}
+.card footer button.primary:disabled{background:#edf1f8;color:#5d6b83;opacity:1}
+.full-description{white-space:pre-wrap;margin:18px 0;overflow-wrap:anywhere;color:var(--ink)}
+dialog p{overflow-wrap:anywhere}
+.pager{justify-content:center;gap:6px;margin:30px 0 0;border:0}
+.pager button{width:40px;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:0;background:white}
+.pager button[aria-current=page]{background:var(--blue);color:#fff}
+.pager button:not([aria-current]):hover{border-color:#9cb5ed;background:#edf4ff}
+@media(max-width:920px){
+  .toolbar .field{flex-basis:100%}
+  .toolbar .actions{width:100%;gap:8px}
+  .toolbar select{flex:1;min-width:0}
+}
+@media(max-width:760px){
+  .workspace{padding-top:24px}
+  .summary h2,.card .summary p{min-height:0}
+  .card{padding:18px}
+  .toolbar .actions{display:grid;grid-template-columns:1fr 1fr}
+  .toolbar select:last-child{grid-column:1/-1}
+  .toolbar select{padding-inline:9px;width:100%}
+  .workspace nav[aria-label="Course views"]{gap:14px;margin-top:18px}
+  .workspace nav[aria-label="Course views"] button{gap:4px;font-size:13px}
+  .workspace nav[aria-label="Course views"] button span{padding-inline:5px}
+  .workspace nav[aria-label="Course views"]{flex-wrap:wrap;row-gap:0}
+  .workspace .pager{gap:4px}
+  .pager button{width:36px}
+}

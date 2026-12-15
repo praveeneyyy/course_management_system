@@ -55,3 +55,7 @@ The qa directory contains historical project reports.
 ## Workspace tools
 
 Search and sort courses, filter by start time and download an enrolled course as a calendar event. Instructors can search their own rosters and download the matching students as CSV. Keep exported student data private.
+
+## Catalog navigation
+
+Filter by subject or start status, sort results and browse nine courses per page. Select a title for full details. The enrollment deadline follows the server clock. Times display in your local timezone.
