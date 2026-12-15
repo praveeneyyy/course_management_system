@@ -24,8 +24,6 @@ Vercel builds the `frontend` directory with `npm run build` and serves `dist`. T
 
 The qa directory contains historical project reports.
 
-## Permissions and API
-
 ## Roles and permissions
 | Capability | `STUDENT` | `INSTRUCTOR` |
 | :--- | :---: | :---: |
@@ -36,7 +34,7 @@ The qa directory contains historical project reports.
 | Create & Delete Courses (with `startDate`) | ❌ | ✅ |
 | View Enrolled Students per Course | ❌ | ✅ |
 
-**Critical Business Rule:** Enrollment is strictly rejected (`400 Bad Request`) if `Instant.now().isAfter(course.getStartDate())`.
+**Enrollment deadline** — The server rejects enrollment at or after the course start instant with HTTP 400.
 
 ## API Endpoints
 - `POST /api/auth/register` — Register `STUDENT` or `INSTRUCTOR`
