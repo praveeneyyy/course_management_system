@@ -1,52 +1,23 @@
-# Course Enrollment Management System (FSD-23)
+# Course Enrollment Management System · Frontend
 
-A full-stack **Course Enrollment Management System** built with **Spring Boot**, **MongoDB**, and **React (Vite)**, following the `sist-springboot-28` architecture.
+[Live application](https://coursemanagementsystem-opal.vercel.app) · [Spring Boot backend and API documentation](https://github.com/praveeneyyy/course_management_backend)
 
-## Tech Stack
-- **Backend:** Java 17, Spring Boot 3.4.1, Spring Security (JWT), Spring Data MongoDB
-- **Database:** MongoDB (`users`, `courses`, `enrollments` collections)
-- **Frontend:** React 19, Vite, React Router, Lucide Icons
+The React 19 and Vite application supports student enrollment and instructor course management. The backend repository contains the database diagram, API tests and Render build files.
 
-## User Roles & Permissions
-| Capability | `STUDENT` | `INSTRUCTOR` |
-| :--- | :---: | :---: |
-| Register & Log In | ✅ | ✅ |
-| View Available Courses | ✅ | ✅ |
-| Enroll in Courses (before `startDate`) | ✅ | ❌ |
-| View Own Enrollment Status | ✅ | ❌ |
-| Create & Delete Courses (with `startDate`) | ❌ | ✅ |
-| View Enrolled Students per Course | ❌ | ✅ |
+## Local development
 
-**Critical Business Rule:** Enrollment is strictly rejected (`400 Bad Request`) if `Instant.now().isAfter(course.getStartDate())`.
+Start the backend on port 8080 using its README. Then run:
 
-## API Endpoints
-- `POST /api/auth/register` — Register `STUDENT` or `INSTRUCTOR`
-- `POST /api/auth/login` — Authenticate and receive JWT
-- `GET /api/auth/me` — Get authenticated user
-- `GET /api/courses` — List all courses (JWT required)
-- `GET /api/courses/instructor` — List instructor's courses (`INSTRUCTOR`)
-- `POST /api/courses` — Create course with `startDate` (`INSTRUCTOR`)
-- `GET /api/courses/:id/enrollments` — View enrolled students (`INSTRUCTOR`)
-- `DELETE /api/courses/:id` — Delete course (`INSTRUCTOR`)
-- `POST /api/enrollments` — Enroll in course (`STUDENT`)
-- `GET /api/enrollments/my` — View student's enrollments (`STUDENT`)
-- `DELETE /api/enrollments/:courseId` — Unenroll before `startDate` (`STUDENT`)
-
-## Running Locally
-
-### 1. Backend (Spring Boot + MongoDB)
-```bash
-cd backend
-cp .env.example .env
-mvn spring-boot:run
-```
-Runs at `http://localhost:8080`.
-
-### 2. Frontend (React + Vite)
-```bash
+```sh
 cd frontend
-cp .env.example .env
-npm install
+npm ci
 npm run dev
 ```
-Runs at `http://localhost:5173`.
+
+Open http://localhost:5173. The default development API is http://localhost:8080/api. Set VITE_API_BASE_URL to override it. Never put database credentials or signing keys in frontend variables.
+
+## Deployment
+
+Vercel builds the `frontend` directory with `npm run build` and serves `dist`. The rewrites in `frontend/vercel.json` forward /api requests to Render and support client-side routes.
+
+The qa directory contains historical project reports.
