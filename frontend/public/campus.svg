@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" fill="none">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#a6c4fb"/><stop offset="1" stop-color="#5279dd"/></linearGradient>
+ <pattern id="windows" width="45" height="110" patternUnits="userSpaceOnUse"><path fill="#193e97" d="M6 5h27v91H6z"/><path stroke="#7698ef" stroke-width="3" d="M18 5v91M6 60h27"/></pattern>
+ <pattern id="fins" width="17" height="17" patternUnits="userSpaceOnUse"><path stroke="#132e7f" stroke-width="7" d="M4 0v17"/></pattern>
+ <pattern id="arches" width="105" height="230" patternUnits="userSpaceOnUse"><path fill="#11296c" d="M10 230V59a42 42 0 0 1 84 0v171z"/><path fill="#4a70d5" d="M10 230V59a42 42 0 0 1 55-40Q27 30 27 69v161z"/></pattern>
+</defs>
+<circle cx="536" cy="224" r="155" fill="#fff8df"/>
+<path d="M0 320L190 259l248 95 124-54 238-82v402H0" fill="#a1bef3"/>
+<path d="M-40 175L205 92v509H-40" fill="#7497e5"/>
+<path d="M205 92l269 134v348H205" fill="#294fba"/>
+<path d="M205 92l269 134v348H205" fill="url(#fins)"/>
+<g transform="translate(-12 205) skewY(-18)"><path fill="url(#windows)" d="M0 0h203v330H0z"/><path stroke="#edf5ff" stroke-width="10" d="M0-22h217M0 106h217M0 215h217"/></g>
+<path d="M137 324l481-165v445H137" fill="url(#wall)"/>
+<path d="M618 159l206 89v383H618" fill="#244bae"/>
+<path d="M626 186l199 83v351H626" fill="url(#fins)"/>
+<g transform="translate(154 359) skewY(-19) scale(.86 1.42)"><path fill="url(#arches)" d="M0 0h525v225H0z"/></g>
+<path d="M124 326L621 151l193 84" stroke="#f2f6ff" stroke-width="16"/>
+<path d="M134 348l482-168" stroke="#375dbc" stroke-width="6"/>
+<path d="M0 581l608-101 192 51v89H0" fill="#b7d0fc"/>
+<path d="M0 603l610-105 190 54M110 620l506-101 184 57M281 620l339-77 180 61M470 620l158-45 130 45" stroke="#4165c4" stroke-width="12"/>
+<path fill="#142e77" d="M0 463Q45 381 81 459Q99 443 112 469Q150 469 167 532L0 568zM800 415Q760 341 742 405Q699 390 694 454Q656 446 643 498L800 547z"/>
+<path d="M367 109q12-3 20 6q4-12 19-14m-83 41q9-2 16 5q5-10 15-11m62-77q7-1 11 4q3-7 12-8" stroke="#23428e" stroke-width="3" stroke-linecap="round"/>
+</svg>
