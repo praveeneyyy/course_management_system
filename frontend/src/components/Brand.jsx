@@ -1,5 +1,6 @@
-import { Layers3 } from 'lucide-react';
-
 export default function Brand() {
-  return <div className="brand"><span><Layers3 size={23}/></span>Coursework</div>;
+  return <div className="brand">
+    <img width="40" height="40" src="/coursework.svg" alt=""/>
+    Coursework
+  </div>;
 }
