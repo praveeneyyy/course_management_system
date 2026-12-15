@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Coursework</title>
+  <rect width="64" height="64" rx="15" fill="#102756"/>
+  <path fill="#faf8ed" d="M50 10H31a22 22 0 0 0 0 44h19V43H31a11 11 0 0 1 0-22h9z"/>
+  <path fill="#fac66d" d="M53 13 42 24v13l5.5-4L53 37z"/>
+</svg>

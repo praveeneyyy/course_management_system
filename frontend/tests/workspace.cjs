@@ -17,7 +17,8 @@ const assert = require('node:assert/strict');
       }));
       await page.route('**/api/**',route=>{
         const path=new URL(route.request().url()).pathname;
-        const json=path.endsWith('/login')?{user:{role,name:'Test'},token:'fixture'}:
+        const json=path.endsWith('/flashcard')?{question:'What is a tree?',answer:'A connected acyclic graph.'}:
+          path.endsWith('/login')?{user:{role,name:'Test'},token:'fixture'}:
           path.endsWith('/my')?{enrollments:[]}:
           path.endsWith('/enrollments')?{students:[{enrollmentId:'1',name:'Learner',email:'user@example.org',enrolledAt:'2026-01-01T00:00:00Z'}]}:{courses};
         return route.fulfill({json});
@@ -25,12 +26,28 @@ const assert = require('node:assert/strict');
       await page.goto('http://127.0.0.1:4173');
       const click=name=>page.getByRole('button',{name,exact:true}).click();
       const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/coursework.svg');
+      await page.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth > 0);
       await page.getByLabel('Email address').fill('test@example.org');
       await page.locator('#pass').fill('test-only');
       await fits();
       await click('Sign in');
       await page.getByText('Algorithms',{exact:true}).waitFor();
       await fits();
+      await page.getByRole('button',{name:'Flashcard',exact:true}).first().click();
+      await page.getByText('What is a tree?',{exact:true}).waitFor();
+      await click('Reveal answer');
+      await page.getByText('A connected acyclic graph.').waitFor();
+      await fits();
+      if(role==='STUDENT'){
+        await click('Next flashcard');
+        await page.getByText('2 of 29').waitFor();
+        await page.getByRole('button',{name:'Reveal answer'}).waitFor();
+        await click('Previous flashcard');
+      } else {
+        await click('Show question');
+      }
+      await page.keyboard.press('Escape');
       await page.getByRole('searchbox').fill('missing');
       await click('Clear filters');
       if(role==='STUDENT'){

@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Code2, Database, Globe, Cpu, Brain, Cloud, ChevronLeft, ChevronRight, BookOpen, CalendarDays, Users, Search, RefreshCw, Plus, Pencil, Trash2, X, Download } from 'lucide-react';
+import { ChevronLeft, ChevronRight, BookOpen, CalendarDays, Users, Search, RefreshCw, Plus, Pencil, Trash2, X, Download } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import Navbar from './Navbar';
 
-const symbols = {
-  Programming: Code2, 'Data Science': Database, 'Web Development': Globe,
-  'Computer Systems': Cpu, 'AI & ML': Brain, 'Cloud & DevOps': Cloud
-};
+import SubjectMark from './SubjectMark';
+import StudyCard from './StudyCard';
 const pageSize = 9;
 const date = value => new Date(value).toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'});
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -179,15 +177,21 @@ export default function Workspace({ instructor=false }) {
       !shown.length?<div className="empty"><BookOpen/><h2>{filtered?'No matching courses':view==='My enrollments'?'You haven’t enrolled yet':instructor&&view==='All courses'?'Create your first course':'No courses here yet'}</h2>
         {filtered?<button onClick={reset}>Clear filters</button>:view!=='All courses'?<button onClick={()=>setView('All courses')}>Browse all courses</button>:<p>{instructor?'Add a title, description and start date to publish.':'New courses will appear here when instructors publish them.'}</p>}</div>:
       <section className="grid" aria-label="Courses">{shown.slice(start,start+pageSize).map(c=>{
-        const Icon=symbols[c.subject] || BookOpen;
         const joined=mine.has(c.id);
         return <article className="card" key={c.id}>
-          <div className="row"><span className="discipline" data-name={c.subject}><Icon/>{c.subject || 'Course'}</span><span className={'tag '+(joined?'enrolled':active(c)?'':'closed')}>{joined?'Enrolled':active(c)?'Open':'Started'}</span></div>
+          <div className="row"><span className="discipline" data-name={c.subject}><SubjectMark subject={c.subject}/>{c.subject || 'Course'}</span><span className={'tag '+(joined?'enrolled':active(c)?'':'closed')}>{joined?'Enrolled':active(c)?'Open':'Started'}</span></div>
           <div className="summary"><h2><button className="title-link" onClick={()=>open('Course details',c)}>{c.title}</button></h2><p>{c.description}</p></div>
           <div className="details">
             {c.instructorName&&c.subject!==c.instructorName&&<strong>{c.instructorName}</strong>}
             <div className="actions"><CalendarDays/>{date(c.startDate)}</div>
-            <div className="actions"><Users/>{c.enrolledCount} enrolled</div>
+            <div className="row study-row">
+              <div className="actions"><Users/>{c.enrolledCount} enrolled</div>
+              <button className="flash-link" onClick={()=>{setProblem('');setAction({kind:'Flashcard',initial:c,deck:shown});}}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8M15 8v7l2-1.5 2 1.5V8"/>
+                </svg>Flashcard
+              </button>
+            </div>
           </div>
           <footer>{instructor?<>
             <button onClick={()=>open('Roster',c)}>View roster</button>
@@ -208,7 +212,7 @@ export default function Workspace({ instructor=false }) {
     {action&&<Modal title={action.kind} busy={busy} close={()=>setAction(null)}>
       {selected&&<p>{selected.title} · {date(selected.startDate)}</p>}
       {problem&&<div className="error" role="alert">{problem}</div>}
-      {action.kind==='Course details'?<>
+      {action.kind==='Flashcard'?<StudyCard courses={action.deck} initial={action.initial}/>:action.kind==='Course details'?<>
         <p className="full-description">{selected.description}</p>
         <div className="details"><strong>{selected.instructorName || 'Your course'}</strong>
         <span>{selected.enrolledCount} enrolled · {active(selected)?'Open for enrollment':'Enrollment closed'}</span></div>

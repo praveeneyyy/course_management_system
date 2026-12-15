@@ -59,3 +59,7 @@ Search and sort courses, filter by start time and download an enrolled course as
 ## Catalog navigation
 
 Filter by subject or start status, sort results and browse nine courses per page. Select a title for full details. The enrollment deadline follows the server clock. Times display in your local timezone.
+
+## Flashcards
+
+Select Flashcard on any course, then click the card or use Enter or Space to reveal the answer. Previous and next follow your active filters across pages. Press Escape to return to the catalog. Questions come from the authenticated course API.
