@@ -27,7 +27,8 @@ The qa directory contains historical project reports.
 ## Roles and permissions
 | Capability | `STUDENT` | `INSTRUCTOR` |
 | :--- | :---: | :---: |
-| Register & Log In | ✅ | ✅ |
+| Public signup | ✅ | ❌ |
+| Sign in | ✅ | ✅ |
 | View Available Courses | ✅ | ✅ |
 | Enroll in Courses (before `startDate`) | ✅ | ❌ |
 | View Own Enrollment Status | ✅ | ❌ |
@@ -37,7 +38,8 @@ The qa directory contains historical project reports.
 **Enrollment deadline** — The server rejects enrollment at or after the course start instant with HTTP 400.
 
 ## API Endpoints
-- `POST /api/auth/register` — Register `STUDENT` or `INSTRUCTOR`
+- `POST /api/auth/register` — Create a student account
+- `POST /api/auth/instructors` — Create an instructor as an authenticated admin
 - `POST /api/auth/login` — Authenticate and receive JWT
 - `GET /api/auth/me` — Get authenticated user
 - `GET /api/courses` — List all courses (JWT required)
@@ -63,3 +65,7 @@ Filter by subject or start status, sort results and browse nine courses per page
 ## Flashcards
 
 Select Flashcard on any course, then click the card or use Enter or Space to reveal the answer. Previous and next follow your active filters across pages. Press Escape to return to the catalog. Questions come from the authenticated course API.
+
+## Instructor access
+
+Public registration creates students only. To set up the first admin, the database owner must verify the intended account holder and change the role of that specific student record in the application’s MongoDB `users` collection to `ADMIN` by its unique ID. Sign out and back in, then use **Add instructor** on the admin dashboard. Share initial credentials privately. Existing instructors can still sign in.

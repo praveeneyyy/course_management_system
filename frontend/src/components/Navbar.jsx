@@ -7,7 +7,7 @@ export default function Navbar() {
   return <header><div className="top"><Brand/>
     <div className="actions">
       <span className="avatar">{user.name.trim().slice(0,1).toUpperCase()}</span>
-      <div className="account">{user.name}<small>{user.role==='STUDENT'?'Student':'Instructor'}</small></div>
+      <div className="account">{user.name}<small>{user.role==='ADMIN'?'Admin':user.role==='STUDENT'?'Student':'Instructor'}</small></div>
       <button className="icon" onClick={logout} title="Sign out" aria-label="Sign out"><LogOut/></button>
     </div>
   </div></header>;

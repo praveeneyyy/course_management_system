@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROME_BIN});
   try {
-    for (const role of ['STUDENT','INSTRUCTOR']) {
+    for (const role of ['STUDENT','INSTRUCTOR','ADMIN']) {
       const page=await browser.newPage({viewport:{width:390,height:844}});
       page.setDefaultTimeout(8000);
       const errors=[];
@@ -15,8 +15,13 @@ const assert = require('node:assert/strict');
         title:i?'Foundations of data analysis '+(i+1):course.title,
         description:i?'Practice exploring data and explaining the results of experiments. '.repeat(4):course.description
       }));
+      let created;
       await page.route('**/api/**',route=>{
         const path=new URL(route.request().url()).pathname;
+        if (path.endsWith('/instructors') || path.endsWith('/register')) {
+          created = route.request();
+          return route.fulfill({status:201,json:{user:{email:'new@example.org',name:'New',role:role==='ADMIN'?'INSTRUCTOR':'STUDENT'},token:'signup'}});
+        }
         const json=path.endsWith('/flashcard')?{question:'What is a tree?',answer:'A connected acyclic graph.'}:
           path.endsWith('/login')?{user:{role,name:'Test'},token:'fixture'}:
           path.endsWith('/my')?{enrollments:[]}:
@@ -28,10 +33,38 @@ const assert = require('node:assert/strict');
       const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/coursework.svg');
       await page.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth > 0);
+      if (role==='STUDENT') {
+        await page.getByRole('link',{name:'Create account'}).click();
+        await page.getByLabel('Full name').fill('New');
+        assert.equal(await page.locator('[name="role"]').count(),0);
+        assert.equal(await page.getByText(/instructor/i).count(),0);
+        await page.getByLabel('Email address').fill('new@example.org');
+        await page.locator('#pass').fill('test-only');
+        await click('Create account');
+        await page.waitForURL('**/student/dashboard');
+        assert.equal('role' in created.postDataJSON(),false);
+        await click('Sign out');
+      }
       await page.getByLabel('Email address').fill('test@example.org');
       await page.locator('#pass').fill('test-only');
       await fits();
       await click('Sign in');
+      if (role==='ADMIN') {
+        await page.waitForURL('**/admin/dashboard');
+        await page.getByLabel('Full name').fill('New');
+        await page.getByLabel('Email address').fill('new@example.org');
+        await page.getByLabel('Password').fill('test-only');
+        await fits();
+        await click('Add instructor');
+        await page.getByRole('status').waitFor();
+        assert.equal(created.headers().authorization,'Bearer fixture');
+        assert.equal(await page.evaluate(()=>localStorage.getItem('token')),'fixture');
+        await click('Sign out');
+        await page.getByLabel('Email address').waitFor();
+        assert.deepEqual(errors,[]);
+        await page.close();
+        continue;
+      }
       await page.getByText('Algorithms',{exact:true}).waitFor();
       await fits();
       await page.getByRole('button',{name:'Flashcard',exact:true}).first().click();
