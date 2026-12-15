@@ -33,6 +33,20 @@ function calendar(course) {
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
+function exportRoster(people) {
+  function quote(value) {
+    const safe = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
+    return '"' + safe.replaceAll('"','""') + '"';
+  }
+  const rows = people.map(x=>[x.name,x.email,x.enrolledAt].map(quote).join(','));
+  const csv = ['Name,Email,Enrolled (UTC)', ...rows].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  a.download='course-roster.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
 export default function Workspace({ instructor=false }) {
   const [courses,setCourses]=useState([]);
   const [mine,setMine]=useState(new Set());
@@ -163,6 +177,7 @@ export default function Workspace({ instructor=false }) {
       {problem&&<div className="error" role="alert">{problem}</div>}
       {roster?<div className="roster">
         <input aria-label="Search roster" type="search" value={rosterQuery} placeholder="Search name or email" onChange={e=>setRosterQuery(e.target.value)}/>
+        {people.length>0&&<button type="button" onClick={()=>exportRoster(people)}><Download/>Export CSV ({people.length})</button>}
         {busy?<p>Loading roster…</p>:!people.length&&!problem?<p>{rosterQuery?'No matching students.':'No students enrolled yet.'}</p>:people.map(x=><div className="row" key={x.enrollmentId}><div><strong>{x.name}</strong><p>{x.email}</p></div><small>{date(x.enrolledAt)}</small></div>)}
       </div>:<form onSubmit={submit}>
         {create&&<label>Title<input name="title" required maxLength={120}/></label>}

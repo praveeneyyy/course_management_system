@@ -26,7 +26,7 @@ The qa directory contains historical project reports.
 
 ## Permissions and API
 
- & Permissions
+## Roles and permissions
 | Capability | `STUDENT` | `INSTRUCTOR` |
 | :--- | :---: | :---: |
 | Register & Log In | ✅ | ✅ |
@@ -53,3 +53,7 @@ The qa directory contains historical project reports.
 
 
 - `PATCH /api/courses/{id}` — owner updates the description.
+
+## Workspace tools
+
+Search and sort courses, filter by start time and download an enrolled course as a calendar event. Instructors can search their own rosters and download the matching students as CSV. Keep exported student data private.
